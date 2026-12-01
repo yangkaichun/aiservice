@@ -39,11 +39,11 @@
     cta_title2: "想親眼看看它怎麼運作？", cta_sub2: "預約一場現場 demo，讓 AI 哨兵為您示範。",
     cta_t: "想親眼看看它怎麼運作？", cta_p: "預約一場現場 demo，讓 AI 為您示範。", cta_btn: "與我們聊聊",
     video_product_kicker: "產品介紹影片",
-    video_product_title: "看見 PANCREASaver® 如何融入臨床工作流",
-    video_product_desc: "從掃描完成、AI 分析到放射科醫師複核，透過官方影片了解 PANCREASaver® 的工作方式。",
+    video_product_title: "PANCREASaver® 與微小胰臟病灶",
+    video_product_desc: "微小胰臟病灶在影像上可能不易察覺。這段短片介紹仲智數位健康開發的 PANCREASaver® 助胰見。",
     video_product_cta: "在 YouTube 觀看 ↗",
-    video_product_caption: "PANCREASaver® 官方產品介紹影片",
-    video_product_iframe_title: "PANCREASaver® 官方產品介紹影片"
+    video_product_caption: "PANCREASaver® 產品短片（2 分 1 秒）",
+    video_product_iframe_title: "PANCREASaver® 產品短片（2 分 1 秒）"
   };
   var en = {
     meta_title: "AI-Powered Pancreatic Cancer Detection for Contrast-Enhanced CT | PANCREASaver®",
@@ -83,11 +83,11 @@
     cta_title2: "Want to see it in action?", cta_sub2: "Book a live demo to see how the workflow works.",
     cta_t: "Want to see it in action?", cta_p: "Book a live demo to see how the workflow works.", cta_btn: "Talk to us",
     video_product_kicker: "Product introduction",
-    video_product_title: "See how PANCREASaver® fits the clinical workflow",
-    video_product_desc: "From scan completion to AI analysis and radiologist review, this official overview shows how PANCREASaver® works alongside the imaging team.",
+    video_product_title: "PANCREASaver® and small pancreatic findings",
+    video_product_desc: "Small pancreatic findings can be difficult to see on a scan. This short film introduces PANCREASaver®, developed by PanCAD.ai.",
     video_product_cta: "Watch on YouTube ↗",
-    video_product_caption: "Official PANCREASaver® product introduction",
-    video_product_iframe_title: "Official PANCREASaver® product introduction"
+    video_product_caption: "PANCREASaver® product overview (2 min 1 sec)",
+    video_product_iframe_title: "PANCREASaver® product overview (2 min 1 sec)"
   };
   var ja = {
     meta_title: "製品紹介 — PANCREASaver® 助胰見® ｜ 仲智数位健康",
@@ -127,11 +127,11 @@
     cta_title2: "実際の動きを見てみませんか？", cta_sub2: "ライブデモを予約して、AIがお見せします。",
     cta_t: "実際の動きを見てみませんか？", cta_p: "ライブデモを予約して、AIがお見せします。", cta_btn: "お問い合わせ",
     video_product_kicker: "製品紹介動画",
-    video_product_title: "PANCREASaver® が臨床ワークフローにどう入るか",
-    video_product_desc: "スキャン完了、AI解析、放射線科医の確認まで、公式動画でPANCREASaver® の流れをご紹介します。",
+    video_product_title: "PANCREASaver® と膵臓の小さな病変",
+    video_product_desc: "膵臓の小さな病変は、画像では見つけにくいことがあります。この動画では、PanCAD.ai が開発した PANCREASaver® を紹介します。",
     video_product_cta: "YouTubeで見る ↗",
-    video_product_caption: "PANCREASaver® 公式製品紹介動画",
-    video_product_iframe_title: "PANCREASaver® 公式製品紹介動画"
+    video_product_caption: "PANCREASaver® 製品紹介（2分1秒）",
+    video_product_iframe_title: "PANCREASaver® 製品紹介（2分1秒）"
   };
   Object.assign(window.PANCAD_I18N.zh, zh);
   Object.assign(window.PANCAD_I18N.en, en);

@@ -56,11 +56,11 @@
     news_byline_t: "發布單位",
     news_byline: "仲智數位健康（PanCAD.ai）",
     video_news_kicker: "官方影片",
-    video_news_title: "PANCREASaver® 官方介紹影片上線",
-    video_news_desc: "公司發布 PANCREASaver® 介紹影片，帶您快速了解腹部 CT 的 AI 輔助判讀流程。",
+    video_news_title: "PANCREASaver® 與微小胰臟病灶",
+    video_news_desc: "微小胰臟病灶在影像上可能不易察覺。這段短片介紹仲智數位健康開發的 PANCREASaver® 助胰見。",
     video_news_cta: "在 YouTube 觀看 ↗",
-    video_news_caption: "PANCREASaver® 官方產品介紹影片",
-    video_news_iframe_title: "PANCREASaver® 官方產品介紹影片",
+    video_news_caption: "PANCREASaver® 產品短片（2 分 1 秒）",
+    video_news_iframe_title: "PANCREASaver® 產品短片（2 分 1 秒）",
 
     back_t: "回到首頁"
   };
@@ -123,11 +123,11 @@
     news_byline_t: "Publisher",
     news_byline: "PanCAD.ai",
     video_news_kicker: "Official video",
-    video_news_title: "PANCREASaver® official introduction video",
-    video_news_desc: "PanCAD.ai has released an official introduction to PANCREASaver®, showing how AI-assisted review fits the contrast-enhanced abdominal CT workflow.",
+    video_news_title: "PANCREASaver® and small pancreatic findings",
+    video_news_desc: "Small pancreatic findings can be difficult to see on a scan. This short film introduces PANCREASaver®, developed by PanCAD.ai.",
     video_news_cta: "Watch on YouTube ↗",
-    video_news_caption: "Official PANCREASaver® product introduction",
-    video_news_iframe_title: "Official PANCREASaver® product introduction",
+    video_news_caption: "PANCREASaver® product overview (2 min 1 sec)",
+    video_news_iframe_title: "PANCREASaver® product overview (2 min 1 sec)",
 
     back_t: "Back to Home"
   };
@@ -186,11 +186,11 @@
     n6_p: "台大病院から始まり、複数の医療機関で稼働。累計2,000件超——一人ひとりの患者が、守られる家族です。",
     news_byline: "PanCAD.ai",
     video_news_kicker: "公式動画",
-    video_news_title: "PANCREASaver® 公式紹介動画を公開",
-    video_news_desc: "PANCREASaver® の公式紹介動画を公開しました。造影腹部CTのAI支援レビューが既存の画像診療ワークフローに入る流れをご紹介します。",
+    video_news_title: "PANCREASaver® と膵臓の小さな病変",
+    video_news_desc: "膵臓の小さな病変は、画像では見つけにくいことがあります。この動画では、PanCAD.ai が開発した PANCREASaver® を紹介します。",
     video_news_cta: "YouTubeで見る ↗",
-    video_news_caption: "PANCREASaver® 公式製品紹介動画",
-    video_news_iframe_title: "PANCREASaver® 公式製品紹介動画",
+    video_news_caption: "PANCREASaver® 製品紹介（2分1秒）",
+    video_news_iframe_title: "PANCREASaver® 製品紹介（2分1秒）",
 
     back_t: "ホームへ戻る"
   };

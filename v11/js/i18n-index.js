@@ -167,11 +167,11 @@
 
     /* 官方 PANCREASaver® 介紹影片 */
     video_home_kicker: "官方介紹影片",
-    video_home_title: "用幾分鐘，看懂 PANCREASaver® 如何支援 CT 判讀",
-    video_home_desc: "從腹部 CT 影像進入既有工作流，到放射科醫師複核疑似所見，了解 PANCREASaver® 的 AI 輔助判讀流程。",
+    video_home_title: "PANCREASaver® 與微小胰臟病灶",
+    video_home_desc: "微小胰臟病灶在影像上可能不易察覺。這段短片介紹仲智數位健康開發的 PANCREASaver® 助胰見。",
     video_home_cta: "查看產品介紹",
-    video_home_caption: "PANCREASaver® 官方產品介紹影片",
-    video_home_iframe_title: "PANCREASaver® 官方產品介紹影片"
+    video_home_caption: "PANCREASaver® 產品短片（2 分 1 秒）",
+    video_home_iframe_title: "PANCREASaver® 產品短片（2 分 1 秒）"
   };
 
   var en = {
@@ -329,11 +329,11 @@
 
     /* Official PANCREASaver® introduction video */
     video_home_kicker: "Official video",
-    video_home_title: "See how PANCREASaver® supports CT review",
-    video_home_desc: "From a completed abdominal CT to radiologist review, this short overview shows where PANCREASaver® fits into the imaging workflow.",
+    video_home_title: "PANCREASaver® and small pancreatic findings",
+    video_home_desc: "Small pancreatic findings can be difficult to see on a scan. This short film introduces PANCREASaver®, developed by PanCAD.ai.",
     video_home_cta: "Explore the product",
-    video_home_caption: "Official PANCREASaver® product introduction",
-    video_home_iframe_title: "Official PANCREASaver® product introduction"
+    video_home_caption: "PANCREASaver® product overview (2 min 1 sec)",
+    video_home_iframe_title: "PANCREASaver® product overview (2 min 1 sec)"
   };
 
   var ja = {
@@ -491,11 +491,11 @@
 
     /* PANCREASaver® 公式紹介動画 */
     video_home_kicker: "公式紹介動画",
-    video_home_title: "PANCREASaver® が CT 読影をどう支援するか、数分でご紹介",
-    video_home_desc: "腹部CT撮影の完了から放射線科医による確認まで、PANCREASaver® が既存の画像診療ワークフローに入る流れをご紹介します。",
+    video_home_title: "PANCREASaver® と膵臓の小さな病変",
+    video_home_desc: "膵臓の小さな病変は、画像では見つけにくいことがあります。この動画では、PanCAD.ai が開発した PANCREASaver® を紹介します。",
     video_home_cta: "製品紹介を見る",
-    video_home_caption: "PANCREASaver® 公式製品紹介動画",
-    video_home_iframe_title: "PANCREASaver® 公式製品紹介動画"
+    video_home_caption: "PANCREASaver® 製品紹介（2分1秒）",
+    video_home_iframe_title: "PANCREASaver® 製品紹介（2分1秒）"
   };
 
   window.PANCAD_I18N = window.PANCAD_I18N || {};
