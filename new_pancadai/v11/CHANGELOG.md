@@ -5,6 +5,11 @@
 
 ---
 
+## 2026-12-04 — Retire RSNA 2026 booth booking
+
+- Removed the booth booking form and promotional links. The English event archive retains the exhibit dates, Booth 5132, and demonstration details.
+- Updated the English news item, site summaries, privacy notices and sitemaps. The general product inquiry remains available.
+
 ## 2026-12-01 — 三語網站更新第二支產品影片
 
 - 中文與日文首頁，以及三語產品和新聞頁，將第二支影片換成 [PANCREASaver® 產品短片（2 分 1 秒）](https://youtu.be/w5CoP-xPb2U)。第一支仍為 11 月 28 日新增的 2 分 26 秒影片。
