@@ -23,7 +23,10 @@ for f in sorted(glob.glob(os.path.join(root, "js", "*.js"))):
 html_files = [f for f in sorted(glob.glob(os.path.join(root, "*.html"))) if os.path.basename(f) != "education 2.html"]
 for lang_dir in ("en", "jp"):
     html_files.extend(glob.glob(os.path.join(root, lang_dir, "*.html")))
+for news_dir in ("news", "en/news", "jp/news"):
+    html_files.extend(glob.glob(os.path.join(root, news_dir, "*.html")))
 html_files = sorted(html_files)
+indexable_html_files = [f for f in html_files if not re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', open(f, encoding="utf-8").read(), re.I)]
 refs = set()
 for f in html_files:
     html = open(f, encoding="utf-8").read()
@@ -41,7 +44,12 @@ missing = []
 for source, ref in sorted(refs):
     if ref.startswith(("http", "mailto:", "tel:", "data:", "javascript:", "#")):
         continue
-    target = os.path.normpath(os.path.join(os.path.dirname(source), ref))
+    path = unquote(urlsplit(ref).path)
+    if not path:
+        continue
+    target = os.path.normpath(os.path.join(root, path.lstrip("/"))) if path.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(source), path))
+    if not os.path.exists(target) and not os.path.splitext(target)[1] and os.path.isfile(target + ".html"):
+        target += ".html"
     if not os.path.exists(target):
         missing.append(f"{os.path.relpath(source, root)} -> {ref}")
 
@@ -77,7 +85,7 @@ else:
     headers = open(headers_path, encoding="utf-8").read()
     if 'rel="api-catalog"' not in headers or 'rel="service-desc"' not in headers or 'rel="service-doc"' not in headers:
         agent_errors.append("missing API discovery Link relations")
-    if "Content-Signal: ai-train=no, search=yes, ai-input=no" not in headers:
+    if "Content-Signal: ai-train=no, search=yes, ai-input=yes" not in headers:
         agent_errors.append("missing Content-Signal declaration")
     for target in ("</sitemap.xml>", "</llms.txt>", "</llms-full.txt>", "</en/llms.txt>", "</jp/llms.txt>"):
         if target not in headers:
@@ -87,29 +95,25 @@ else:
 key_errs = []
 seo_errs = []
 zh_only_pages = {
+    "landseed-case-study.html",
     "fju-st-lukes-case-study.html",
     "parkone-case-study.html",
     "ntuh-case-study.html",
     "ntuh-cancer-case-study.html",
     "company-notice-20261008.html",
 }
-en_only_pages = {"en/rsna-2026.html", "en/partners.html", "en/resources.html", "en/regulatory.html"}
+en_only_pages = {"en/partners.html", "en/resources.html", "en/regulatory.html"}
 def public_url(f):
     rel = os.path.relpath(f, root).replace(os.sep, "/")
     # The English index is an existing redirect, not a separate canonical page.
     if rel == "en/index.html":
         return "https://www.pancad.ai/en/product.html"
-    # Cloudflare serves this event page at the extensionless final URL.
-    if rel == "en/rsna-2026.html":
-        return "https://www.pancad.ai/en/rsna-2026"
-    parts = rel.split("/")
-    if parts[0] in ("en", "jp"):
-        prefix = "/" + parts[0]
-        stem = parts[1]
-    else:
-        prefix = ""
-        stem = parts[0]
-    return "https://www.pancad.ai" + prefix + ("/" if stem == "index.html" else "/" + stem)
+    if rel.endswith("index.html"):
+        rel = rel[:-len("index.html")]
+    # Published award detail pages use extensionless canonical URLs.
+    if rel.startswith(("news/", "en/news/", "jp/news/")) and rel.endswith(".html"):
+        rel = rel[:-5]
+    return "https://www.pancad.ai/" + rel
 
 class SeoHead(HTMLParser):
     def __init__(self):
@@ -131,7 +135,10 @@ def local_target(url):
     path = unquote(parsed.path).lstrip("/")
     if not path or path.endswith("/"):
         path += "index.html"
-    return os.path.join(root, path)
+    target = os.path.join(root, path)
+    if not os.path.isfile(target) and os.path.isfile(target + ".html"):
+        target += ".html"
+    return target
 
 def walk_json(value):
     if isinstance(value, dict):
@@ -153,7 +160,7 @@ for url, relpath in supplemental_sitemap_urls.items():
     if not os.path.isfile(os.path.join(root, relpath)):
         seo_errs.append(f"sitemap supplemental target missing ({relpath})")
 
-expected_sitemap_urls = {public_url(f) for f in html_files} | set(supplemental_sitemap_urls)
+expected_sitemap_urls = {public_url(f) for f in indexable_html_files} | set(supplemental_sitemap_urls)
 sitemap_path = os.path.join(root, "sitemap.xml")
 try:
     sitemap_root = ET.parse(sitemap_path).getroot()
@@ -182,7 +189,7 @@ try:
 except (OSError, ET.ParseError) as exc:
     seo_errs.append(f"invalid sitemap_index.xml ({exc})")
 
-for f in html_files:
+for f in indexable_html_files:
     html = open(f, encoding="utf-8").read()
     page = os.path.relpath(f, root)
     h1_count = len(re.findall(r'<h1\b', html, re.I))
@@ -194,7 +201,11 @@ for f in html_files:
     elif canonical.group(1) != public_url(f):
         seo_errs.append(f"{page}: canonical mismatch ({canonical.group(1)})")
     hreflang = dict(re.findall(r'<link\b[^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)', html, re.I))
-    page_path = "" if os.path.basename(f) == "index.html" else os.path.basename(f)
+    page_path = page.split("/", 1)[1] if page.startswith(("en/", "jp/")) else page
+    if page_path == "index.html":
+        page_path = ""
+    elif page_path.startswith("news/") and page_path.endswith(".html"):
+        page_path = page_path[:-5]
     head = SeoHead()
     head.feed(html.split("</head>", 1)[0])
     alternate_links = [link for link in head.links if link.get("hreflang")]
@@ -229,6 +240,8 @@ for f in html_files:
             "ja": "https://www.pancad.ai/jp/" + page_path,
             "x-default": "https://www.pancad.ai/" + page_path,
         }
+        if page_path.startswith("news/"):
+            expected_hreflang["zh-Hant"] = expected_hreflang.pop("zh-TW")
         if page in {"index.html", "jp/index.html"}:
             # English visitors land on the product page, whose translation
             # cluster is separate from the Chinese/Japanese homepage cluster.

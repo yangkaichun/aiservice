@@ -5,6 +5,13 @@
 
 ---
 
+## 2026-12-08 — 聯新國際醫院服務資訊與搜尋資料
+
+- 新增聯新國際醫院／聯新尊爵健康會館 PANCREASaver® 服務頁，提供桃園平鎮位置、03-2831266 諮詢電話、時段、交通與 FAQ。服務資訊依公司確認及提供之院方文宣；電話、一般時段與 B1 位置另核對院方官方資料。更新日不代表啟用日；費用、單獨加做及外院影像條件請洽院方。
+- 中文首頁、健檢總覽、患者旅程與英日健檢頁加入服務入口；三語新聞、四份 AI 摘要、FAQ 結構化資料及 sitemap 同步。醫療服務提供者與網站出版者分開標示，研究數據未套用為聯新服務成效。
+- 發布基準對齊 2026-12-06 Cloudflare production c824b8eb：保留已撤下的 RSNA 活動頁／預約 API、404 頁及現有搜尋政策；不重新發布 12 月 4 日 Git 來源中殘留的展會資產。
+- 驗證器加入新中文院所頁及既有 news 子目錄、排除 noindex 頁面的索引斷言，並對齊目前 ai-input=yes／ai-train=no 宣告。
+
 ## 2026-12-04 — Retire RSNA 2026 booth booking
 
 - Removed the booth booking form and promotional links. The English event archive retains the exhibit dates, Booth 5132, and demonstration details.
