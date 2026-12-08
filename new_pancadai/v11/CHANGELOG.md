@@ -9,7 +9,7 @@
 
 - 依正式站全量 HTTP 查核，將 49 個會轉址的 `.html` 索引網址改為最終無副檔名網址；同步 canonical、hreflang、Open Graph、JSON-LD 實體／頁面連結及四份 AI 摘要。實體檔案與相對導覽路徑保留，以維持 GitHub Pages 鏡像相容性。
 - Sitemap 保留 56 個正式網址（55 HTML、1 PDF），加入與 HTML head 一致的 XHTML 語言版本關聯；更新實際有內容、結構化資料或連結變更頁面的 lastmod。深耕計畫與 PDF 未修改，不刷新其日期。新增產生器與全量一致性／互指驗證，避免人工清單與頁面 metadata 漂移。
-- 中文健檢頁以 ItemList 連結五個公開院所；英日頁補上聯新 Service 與院方實體關聯，三語頁首提供服務位置快速入口，並以實際區段高度修正手機與無 JavaScript 錨點偏移。英文既有轉址入口設為 noindex,follow，正式英文產品頁維持可索引。
+- 中文健檢頁以 ItemList 連結五個公開院所；英日頁補上聯新 Service 與院方實體關聯，三語頁首提供服務位置快速入口，並以實際區段高度修正手機與無 JavaScript 錨點偏移；英日頁加入無 JavaScript 的內容可見備援。英文既有轉址入口設為 noindex,follow，正式英文產品頁維持可索引。
 - 四份 AI 摘要移除舊版硬編碼頁數，以 sitemap 為唯一清單；整合公開院所與聯新聯絡資料，保留技術原審閱日期及研究／法規敘述。維持 ai-input=yes、ai-train=no 政策與已撤除活動路由。
 
 ## 2026-12-08 — 聯新國際醫院服務資訊與搜尋資料
