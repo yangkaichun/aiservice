@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """pancad 家族交付前靜態驗證：node --check 全 JS + 資源完整性 + i18n key 覆蓋。
-用法: python3 scripts/verify_site.py [站台目錄, 預設 .]
+用法: python3 verify_site.py [站台目錄, 預設 .]
 涵蓋 v6/v7 家族坑：href 的 ?v=N 需 strip 才不會誤報缺檔；
 i18n 掃描解析 common + 每頁字典（Object.assign 合併模式），抓 HTML 用了但字典沒定義的 key。"""
 import json, os, re, subprocess, glob, sys
 import xml.etree.ElementTree as ET
-from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urlsplit, urljoin
+from scripts.build_sitemap import HeadMetadata, read_head, public_url as canonical_public_url, EXPECTED_URL_COUNT, XHTML_NS
 
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 errors = []
@@ -18,15 +18,17 @@ for f in sorted(glob.glob(os.path.join(root, "js", "*.js"))):
         errors.append(f"JS {os.path.basename(f)}: {r.stderr.strip()[:200]}")
 
 # 2. 資源完整性（HTML src/href + CSS url；依來源檔案解析相對路徑）
-#    同時掃描 /en/ 與 /jp/；deep-plan 是獨立 zh-only 子站，不套用本頁驗收。
+#    同時掃描 /en/、/jp/、新聞專頁、deep-plan 與公開英文案例。
 #    education 2.html 是歷史備份，不是公開索引頁，故不納入正式網站驗證。
 html_files = [f for f in sorted(glob.glob(os.path.join(root, "*.html"))) if os.path.basename(f) != "education 2.html"]
 for lang_dir in ("en", "jp"):
     html_files.extend(glob.glob(os.path.join(root, lang_dir, "*.html")))
 for news_dir in ("news", "en/news", "jp/news"):
     html_files.extend(glob.glob(os.path.join(root, news_dir, "*.html")))
-html_files = sorted(html_files)
-indexable_html_files = [f for f in html_files if not re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', open(f, encoding="utf-8").read(), re.I)]
+html_files.extend(os.path.join(root, rel) for rel in ("deep-plan/index.html", "case-study/pancreasaver_case_study.html"))
+html_files = sorted(set(html_files))
+head_metadata = {f: read_head(f) for f in html_files}
+indexable_html_files = [f for f in html_files if not head_metadata[f].noindex and os.path.relpath(f, root).replace(os.sep, "/") != "en/index.html"]
 refs = set()
 for f in html_files:
     html = open(f, encoding="utf-8").read()
@@ -101,30 +103,20 @@ zh_only_pages = {
     "ntuh-case-study.html",
     "ntuh-cancer-case-study.html",
     "company-notice-20261008.html",
+    "deep-plan/index.html",
 }
-en_only_pages = {"en/partners.html", "en/resources.html", "en/regulatory.html"}
+en_only_pages = {"en/partners.html", "en/resources.html", "en/regulatory.html", "case-study/pancreasaver_case_study.html"}
 def public_url(f):
-    rel = os.path.relpath(f, root).replace(os.sep, "/")
-    # The English index is an existing redirect, not a separate canonical page.
-    if rel == "en/index.html":
-        return "https://www.pancad.ai/en/product.html"
-    if rel.endswith("index.html"):
-        rel = rel[:-len("index.html")]
-    # Published award detail pages use extensionless canonical URLs.
-    if rel.startswith(("news/", "en/news/", "jp/news/")) and rel.endswith(".html"):
-        rel = rel[:-5]
-    return "https://www.pancad.ai/" + rel
+    return canonical_public_url(os.path.relpath(f, root).replace(os.sep, "/"))
 
-class SeoHead(HTMLParser):
+class SeoHead(HeadMetadata):
     def __init__(self):
         super().__init__()
-        self.links = []
         self.images = []
 
     def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
         attrs = dict(attrs)
-        if tag == "link":
-            self.links.append(attrs)
         if tag == "meta" and (attrs.get("property") in {"og:image", "og:image:url", "og:image:secure_url"} or attrs.get("name") == "twitter:image"):
             self.images.append(attrs.get("content", ""))
 
@@ -152,8 +144,6 @@ def walk_json(value):
 # 3.1 Sitemap must enumerate the current canonical public surface exactly.
 sitemap_ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 supplemental_sitemap_urls = {
-    "https://www.pancad.ai/deep-plan/": "deep-plan/index.html",
-    "https://www.pancad.ai/case-study/pancreasaver_case_study.html": "case-study/pancreasaver_case_study.html",
     "https://www.pancad.ai/case-study/PANCREASaver_High-End_Health_Screening_Case_Study.pdf": "case-study/PANCREASaver_High-End_Health_Screening_Case_Study.pdf",
 }
 for url, relpath in supplemental_sitemap_urls.items():
@@ -161,20 +151,34 @@ for url, relpath in supplemental_sitemap_urls.items():
         seo_errs.append(f"sitemap supplemental target missing ({relpath})")
 
 expected_sitemap_urls = {public_url(f) for f in indexable_html_files} | set(supplemental_sitemap_urls)
+if len(expected_sitemap_urls) != EXPECTED_URL_COUNT:
+    seo_errs.append(f"expected {EXPECTED_URL_COUNT} public sitemap URLs, discovered {len(expected_sitemap_urls)}")
 sitemap_path = os.path.join(root, "sitemap.xml")
+sitemap_entries = {}
 try:
     sitemap_root = ET.parse(sitemap_path).getroot()
     if sitemap_root.tag != sitemap_ns + "urlset":
         seo_errs.append("sitemap.xml must use the sitemap default namespace")
-    sitemap_urls = [node.text for node in sitemap_root.findall(sitemap_ns + "url/" + sitemap_ns + "loc") if node.text]
+    url_nodes = sitemap_root.findall(sitemap_ns + "url")
+    sitemap_urls = [node.findtext(sitemap_ns + "loc") for node in url_nodes]
+    if len(sitemap_urls) != EXPECTED_URL_COUNT or any(not url for url in sitemap_urls):
+        seo_errs.append(f"sitemap.xml must contain exactly {EXPECTED_URL_COUNT} complete URLs")
+    sitemap_entries = {node.findtext(sitemap_ns + "loc"): node for node in url_nodes}
+    for url in sitemap_urls:
+        if url and (urlsplit(url).path.endswith(".html") or urlsplit(url).query or urlsplit(url).fragment):
+            seo_errs.append(f"sitemap.xml contains a redirect/noncanonical URL ({url})")
     if len(sitemap_urls) != len(set(sitemap_urls)):
         seo_errs.append("sitemap.xml contains duplicate URLs")
     missing_sitemap_urls = sorted(expected_sitemap_urls - set(sitemap_urls))
-    unexpected_sitemap_urls = sorted(set(sitemap_urls) - expected_sitemap_urls)
+    unexpected_sitemap_urls = sorted(url for url in set(sitemap_urls) - expected_sitemap_urls if url)
     if missing_sitemap_urls:
         seo_errs.append(f"sitemap.xml missing canonical URLs ({', '.join(missing_sitemap_urls[:3])})")
     if unexpected_sitemap_urls:
         seo_errs.append(f"sitemap.xml has unexpected URLs ({', '.join(unexpected_sitemap_urls[:3])})")
+    for pdf_url in supplemental_sitemap_urls:
+        pdf_entry = sitemap_entries.get(pdf_url)
+        if pdf_entry is not None and pdf_entry.findall("{" + XHTML_NS + "}link"):
+            seo_errs.append("PDF sitemap entry must not invent HTML language alternates")
 except (OSError, ET.ParseError) as exc:
     seo_errs.append(f"invalid sitemap.xml ({exc})")
 
@@ -189,22 +193,45 @@ try:
 except (OSError, ET.ParseError) as exc:
     seo_errs.append(f"invalid sitemap_index.xml ({exc})")
 
+# The English entry remains a noindex redirect, outside the product translation cluster.
+english_index = os.path.join(root, "en", "index.html")
+if not os.path.isfile(english_index):
+    seo_errs.append("missing English entry redirect")
+else:
+    entry_head = head_metadata[english_index]
+    if not entry_head.noindex or entry_head.canonicals != ["https://www.pancad.ai/en/product"] or entry_head.alternates:
+        seo_errs.append("en/index.html must be noindex, canonical to /en/product, with no hreflang")
+    destinations = []
+    for redirect in entry_head.redirects:
+        match = re.search(r"url\s*=\s*(.+)$", redirect, re.I)
+        if match:
+            destinations.append(urljoin("https://www.pancad.ai/en/", match.group(1).strip(" \"'")))
+    # Relative product.html is retained for static GitHub mirrors. It is a
+    # redirect-only entry, never a canonical or hreflang/sitemap destination.
+    valid_entry_targets = {"https://www.pancad.ai/en/product", "https://www.pancad.ai/en/product.html"}
+    if len(destinations) != 1 or destinations[0] not in valid_entry_targets:
+        seo_errs.append("en/index.html refresh must resolve to the English product page")
+    else:
+        entry_target = local_target(destinations[0])
+        if entry_target is None or not os.path.isfile(entry_target) or read_head(entry_target).canonicals != ["https://www.pancad.ai/en/product"]:
+            seo_errs.append("en/index.html redirect target must exist and be canonical to /en/product")
+
 for f in indexable_html_files:
     html = open(f, encoding="utf-8").read()
     page = os.path.relpath(f, root)
     h1_count = len(re.findall(r'<h1\b', html, re.I))
     if h1_count != 1:
         seo_errs.append(f"{page}: expected 1 h1, found {h1_count}")
-    canonical = re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', html, re.I)
-    if not canonical:
-        seo_errs.append(f"{page}: missing canonical")
-    elif canonical.group(1) != public_url(f):
-        seo_errs.append(f"{page}: canonical mismatch ({canonical.group(1)})")
-    hreflang = dict(re.findall(r'<link\b[^>]*hreflang=["\']([^"\']+)["\'][^>]*href=["\']([^"\']+)', html, re.I))
+    parsed_head = head_metadata[f]
+    if parsed_head.canonicals != [public_url(f)]:
+        seo_errs.append(f"{page}: canonical mismatch ({parsed_head.canonicals})")
+    if parsed_head.redirects:
+        seo_errs.append(f"{page}: indexable page must not redirect")
+    hreflang = dict(parsed_head.alternates)
     page_path = page.split("/", 1)[1] if page.startswith(("en/", "jp/")) else page
     if page_path == "index.html":
         page_path = ""
-    elif page_path.startswith("news/") and page_path.endswith(".html"):
+    elif page_path.endswith(".html"):
         page_path = page_path[:-5]
     head = SeoHead()
     head.feed(html.split("</head>", 1)[0])
@@ -215,6 +242,25 @@ for f in indexable_html_files:
         target = local_target(link.get("href", ""))
         if target is None or not os.path.isfile(target):
             seo_errs.append(f"{page}: missing hreflang target ({link.get('href')})")
+        else:
+            alternate_url = link.get("href", "")
+            target_head = head_metadata.get(target) or read_head(target)
+            if alternate_url != public_url(target) or target_head.canonicals != [alternate_url]:
+                seo_errs.append(f"{page}: hreflang must use self-canonical final URL ({alternate_url})")
+            if target_head.noindex or target_head.redirects:
+                seo_errs.append(f"{page}: hreflang target must be indexable and not redirect ({alternate_url})")
+            if link.get("hreflang") != "x-default" and public_url(f) not in dict(target_head.alternates).values():
+                seo_errs.append(f"{page}: missing reciprocal hreflang from {alternate_url}")
+    if hreflang and public_url(f) not in hreflang.values():
+        seo_errs.append(f"{page}: hreflang lacks a self-reference")
+    sitemap_entry = sitemap_entries.get(public_url(f))
+    if sitemap_entry is not None:
+        xml_alternates = [(node.get("hreflang", ""), node.get("href", ""))
+                          for node in sitemap_entry.findall("{" + XHTML_NS + "}link")]
+        if len(xml_alternates) != len(dict(xml_alternates)) or dict(xml_alternates) != hreflang:
+            seo_errs.append(f"{page}: sitemap XHTML alternates must match HTML head exactly")
+        if any(node.get("rel") != "alternate" for node in sitemap_entry.findall("{" + XHTML_NS + "}link")):
+            seo_errs.append(f"{page}: invalid sitemap alternate relation")
     for url in head.images:
         target = local_target(url)
         if target is not None and not os.path.isfile(target):
@@ -226,8 +272,8 @@ for f in indexable_html_files:
             seo_errs.append(f"{page}: unexpected hreflang for English-only page")
     elif page in zh_only_pages:
         expected_hreflang = {
-            "zh-TW": "https://www.pancad.ai/" + page_path,
-            "x-default": "https://www.pancad.ai/" + page_path,
+            "zh-TW": public_url(f),
+            "x-default": public_url(f),
         }
         if set(hreflang) != set(expected_hreflang) or any(hreflang.get(k) != v for k, v in expected_hreflang.items()):
             seo_errs.append(f"{page}: hreflang mismatch")
