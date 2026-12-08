@@ -2,7 +2,7 @@
 (function () {
   var zh = {
     meta_title: "胰臟癌 AI 健檢中心與腹部 CT｜健檢導入方案｜助胰見",
-    meta_desc: "把胰臟癌 AI 健檢加入健檢中心方案：4 週導入、PACS/RIS 整合與放射科協作，了解人工智慧胰臟分析檢查如何在既有腹部 CT 流程中提供輔助資訊。",
+    meta_desc: "查詢 PANCREASaver® 助胰見® 服務院所，包括桃園平鎮聯新國際醫院、臺大、台大癌醫、輔大與博田，了解腹部 CT AI 輔助判讀、院方諮詢及導入方案。",
 
     ph_badge: "AI 健檢中心導入",
     ph_title_1: "讓您的健檢，<span class=\"hl\">看得更早。</span>",
@@ -53,7 +53,7 @@
   };
   var en = {
     meta_title: "AI-Assisted Pancreatic CT Review for Health Systems | PANCREASaver®",
-    meta_desc: "Add AI-assisted pancreatic CT review to eligible health-system programs, with PACS/RIS integration and radiology collaboration.",
+    meta_desc: "Explore PANCREASaver® services at Landseed International Hospital in Pingzhen, Taoyuan, and AI-assisted abdominal CT workflows for health systems.",
 
     ph_badge: "For Health Centers",
     ph_title_1: "Make your checkups <span class=\"hl\">see earlier.</span>",
@@ -104,7 +104,7 @@
   };
   var ja = {
     meta_title: "健診センター向け — 膵臓がんAI検診の導入 | PANCREASaver® 助胰見®",
-    meta_desc: "健診コースに膵臓がんAI検診を追加：4週間の導入、PACS/RISとのシームレス統合、放射線科連携。研究・商用利用は延べ5,500人を超えています。早期発見を健診の看板に。",
+    meta_desc: "台湾・桃園市平鎮区の聯新國際醫院で提供する PANCREASaver® サービスと、造影腹部 CT の AI 読影支援・導入についてご案内します。",
 
     ph_badge: "健診センター向け",
     ph_title_1: "健診を、<span class=\"hl\">もっと早く。</span>",
