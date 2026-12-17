@@ -77,6 +77,19 @@ else:
 
 # 2.6 Agent discovery declarations served by Cloudflare Pages headers.
 agent_errors = []
+content_signal = "Content-Signal: ai-train=yes, search=yes, ai-input=yes"
+robots_path = os.path.join(root, "robots.txt")
+if not os.path.isfile(robots_path):
+    agent_errors.append("missing robots.txt")
+else:
+    with open(robots_path, encoding="utf-8") as fh:
+        directives = [line.partition("#")[0].strip() for line in fh]
+    if content_signal not in directives:
+        agent_errors.append("robots.txt must allow search, AI input and training")
+    if not any(re.fullmatch(r"user-agent\s*:\s*\*", line, re.I) for line in directives):
+        agent_errors.append("missing default robots.txt group")
+    if any(re.fullmatch(r"disallow\s*:\s*/\*?", line, re.I) for line in directives):
+        agent_errors.append("robots.txt conflicts with the public crawler access policy")
 auth_path = os.path.join(root, "auth.md")
 headers_path = os.path.join(root, "_headers")
 if not os.path.isfile(auth_path) or "# PanCAD.ai auth.md" not in open(auth_path, encoding="utf-8").read():
@@ -87,7 +100,7 @@ else:
     headers = open(headers_path, encoding="utf-8").read()
     if 'rel="api-catalog"' not in headers or 'rel="service-desc"' not in headers or 'rel="service-doc"' not in headers:
         agent_errors.append("missing API discovery Link relations")
-    if "Content-Signal: ai-train=no, search=yes, ai-input=yes" not in headers:
+    if content_signal not in headers:
         agent_errors.append("missing Content-Signal declaration")
     for target in ("</sitemap.xml>", "</llms.txt>", "</llms-full.txt>", "</en/llms.txt>", "</jp/llms.txt>"):
         if target not in headers:

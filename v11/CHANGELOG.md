@@ -5,6 +5,11 @@
 
 ---
 
+## 2026-12-17 — 開放公開網站供 AI 搜尋、回答與模型訓練
+
+- 更新 robots.txt 與 HTTP Content-Signal，允許所有爬蟲讀取公開內容，包含 Google-Extended、GPTBot 與 ClaudeBot。同步更新發布前的政策檢查。
+- 保留 Sitemap 和 AI 摘要的連結。這項設定只表達存取與使用意願，實際引用由各平台決定。
+
 ## 2026-12-17 — 修正 robots.txt 指令
 
 - 移除 Lighthouse 無法識別的 `LLMs-Txt` 指令。保留四份 AI 摘要的註解網址及 HTTP Link 標頭、Sitemap、搜尋爬蟲和訓練使用規則。
