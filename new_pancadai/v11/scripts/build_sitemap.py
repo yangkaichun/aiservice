@@ -8,7 +8,7 @@ From the site directory:
 The list contains site-relative file paths, one per line. Blank lines, comments
 and non-HTML files are ignored. Existing lastmod/changefreq/priority are retained;
 only listed, indexed HTML files receive --date. PDF dates are never rewritten.
-The curated 56-entry sitemap is the inventory; adding/removing public pages
+The curated 59-entry sitemap is the inventory; adding/removing public pages
 requires an intentional inventory and EXPECTED_URL_COUNT update.
 """
 import argparse
@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 ORIGIN = "https://www.pancad.ai"
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML_NS = "http://www.w3.org/1999/xhtml"
-EXPECTED_URL_COUNT = 56
+EXPECTED_URL_COUNT = 59
 ET.register_namespace("", SITEMAP_NS)
 ET.register_namespace("xhtml", XHTML_NS)
 
@@ -68,12 +68,10 @@ def read_head(path):
 
 
 def public_url(relative_path):
-    """Cloudflare Pages HTML URL policy; English index is a redirect only."""
+    """Cloudflare Pages HTML URL policy; both index entries redirect to English."""
     rel = PurePosixPath(relative_path).as_posix()
-    if rel == "en/index.html":
+    if rel in {"en/index.html", "index.html"}:
         return ORIGIN + "/en/product"
-    if rel == "index.html":
-        return ORIGIN + "/"
     if rel.endswith("/index.html"):
         return ORIGIN + "/" + rel[:-len("index.html")]
     if rel.endswith(".html"):
@@ -102,7 +100,7 @@ def checked_head(root, path):
     relative = Path(path).relative_to(root).as_posix()
     head = read_head(path)
     expected = public_url(relative)
-    if head.noindex or head.redirects or relative == "en/index.html":
+    if head.noindex or head.redirects or relative in {"index.html", "en/index.html"}:
         raise ValueError("Sitemap cannot include noindex/redirect page: " + relative)
     if head.canonicals != [expected]:
         raise ValueError(f"{relative}: expected canonical {expected}, got {head.canonicals}")

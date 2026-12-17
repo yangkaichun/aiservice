@@ -19,7 +19,7 @@
     n_udn_source: "來源：經濟日報 · 中文報導",
 
     meta_title: "最新消息 — 仲智數位健康 | PANCREASaver® 助胰見®",
-    meta_desc: "仲智數位健康最新消息：臨床數據發表、健檢中心合作、國際拓展與獲獎紀錄。",
+    meta_desc: "仲智數位健康（PanCAD.ai）最新消息，涵蓋鄧白氏企業認證、PANCREASaver® 助胰見® 研究成果、醫療機構合作及獲獎紀錄。",
 
     ph_badge: "News",
     ph_title_1: "每一步，<span class=\"hl\">都有好消息。</span>",
@@ -83,7 +83,7 @@
     n_udn_source: "Source: Economic Daily · Original report in Chinese",
 
     meta_title: "News — PanCAD.ai | PANCREASaver®",
-    meta_desc: "News from PanCAD.ai on clinical research, partnerships, regulatory updates, and awards.",
+    meta_desc: "Read the latest news from PanCAD.ai, including D-U-N-S® Registered™ status, PANCREASaver® research, hospital partnerships, and awards.",
 
     ph_badge: "News",
     ph_title_1: "The latest <span class=\"hl\">from PanCAD.ai.</span>",
@@ -147,7 +147,7 @@
     n_udn_source: "出典：経済日報 · 中国語の原文",
 
     meta_title: "ニュース — 仲智デジタルヘルス | PANCREASaver® 助胰見®",
-    meta_desc: "仲智デジタルヘルスの最新情報：臨床データ発表、健診センター連携、国際展開、受賞。",
+    meta_desc: "PanCAD.aiの最新情報を掲載しています。D-U-N-S® Registered™の取得、PANCREASaver®の研究成果、医療機関との連携、受賞のお知らせをご覧ください。",
 
     ph_badge: "ニュース",
     ph_title_1: "すべての歩みに、<span class=\"hl\">良い知らせを。</span>",

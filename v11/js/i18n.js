@@ -25,20 +25,17 @@
     return 'zh'; // 主站＝中文版（英文/日文使用者請用右上角語言切換）
   }
 
-  /* v11.2.44：語言切換跳轉（v4——一律導引到 pancad.ai 語言首頁絕對 URL，使用者指定） */
+  /* Keep readers on the same localized story or news list when possible. */
   function langRedirect(target) {
-    var p = window.location.pathname || '';
-    var segs = p.split('/').filter(Boolean);
-    var here = '';
-    for (var k = 0; k < segs.length; k++) {
-      if (segs[k] === 'en' || segs[k] === 'jp') { here = segs[k]; segs.splice(k, 1); break; }
+    if (detect() === target) return null;
+    if (/\/(news|duns-registered)(?:\.html)?$/.test(window.location.pathname)) {
+      var code = target === 'zh' ? 'zh-TW' : target;
+      var link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
+      if (link) return link.href;
     }
-    var hereLang = (here === 'jp') ? 'ja' : here; // 目錄名 jp → 語言碼 ja
-    if (hereLang === target) return null; // 已在目標語言版（原地）
-    if (here === '' && target === 'zh') return null; // 主站點中文＝原地
-    if (target === 'en') return 'https://www.pancad.ai/en/';
     if (target === 'ja') return 'https://www.pancad.ai/jp/';
-    return 'https://www.pancad.ai/?lang=zh';
+    if (target === 'zh') return 'https://www.pancad.ai/zh';
+    return 'https://www.pancad.ai/en/product';
   }
 
   function apply(lang) {

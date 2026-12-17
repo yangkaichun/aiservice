@@ -216,6 +216,11 @@ else:
         if entry_target is None or not os.path.isfile(entry_target) or read_head(entry_target).canonicals != ["https://www.pancad.ai/en/product"]:
             seo_errs.append("en/index.html redirect target must exist and be canonical to /en/product")
 
+root_entry = read_head(os.path.join(root,"index.html"))
+if (not root_entry.noindex or root_entry.canonicals != ["https://www.pancad.ai/en/product"]
+        or root_entry.alternates or root_entry.redirects != ["0; url=en/product.html"]):
+    seo_errs.append("index.html must be a noindex entry to the English product page")
+
 for f in indexable_html_files:
     html = open(f, encoding="utf-8").read()
     page = os.path.relpath(f, root)
@@ -288,10 +293,14 @@ for f in indexable_html_files:
         }
         if page_path.startswith("news/"):
             expected_hreflang["zh-Hant"] = expected_hreflang.pop("zh-TW")
-        if page in {"index.html", "jp/index.html"}:
+        if page_path in {"duns-registered", "news", "product"}:
+            expected_hreflang["x-default"] = expected_hreflang["en"]
+        if page in {"zh.html", "jp/index.html"}:
             # English visitors land on the product page, whose translation
             # cluster is separate from the Chinese/Japanese homepage cluster.
-            del expected_hreflang["en"]
+            expected_hreflang = {"zh-TW": "https://www.pancad.ai/zh",
+                                 "ja": "https://www.pancad.ai/jp/",
+                                 "x-default": "https://www.pancad.ai/en/product"}
         if set(hreflang) != set(expected_hreflang) or any(hreflang.get(k) != v for k, v in expected_hreflang.items()):
             seo_errs.append(f"{page}: hreflang mismatch")
         if len(hreflang) < len(expected_hreflang):
@@ -317,6 +326,8 @@ for f in indexable_html_files:
             seo_errs.append(f"{page}: invalid JSON-LD ({exc.msg})")
     used = set(re.findall(r'data-i18n(?:-html|-ph)?="([^"]+)"', html))
     page = os.path.basename(f).replace(".html", "")
+    if page == "zh":
+        page = "index"
     dicts = [open(os.path.join(root, "js", "i18n-common.js"), encoding="utf-8").read()]
     dpath = os.path.join(root, "js", f"i18n-{page}.js")
     if os.path.exists(dpath):
