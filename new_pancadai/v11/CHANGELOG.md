@@ -5,6 +5,12 @@
 
 ---
 
+## 2026-12-24 — 三語佐證文獻與研究團隊清單
+
+- 依 12 月 24 日提供的 PANCREASaver Publication 清單排列 6 篇原始研究。新增 Radiology Advances 的無顯影劑 CT 研究（DOI 10.1093/radadv/umag017，PMID 42011325）。原有胰膽疾病綜述移入延伸閱讀，保留 #jgh-2021 和其他既有錨點。
+- 補齊作者、期刊卷期、DOI 和 PubMed 連結，區分診斷前的顯影 CT 與未顯影 CT、台美測試族群及各研究模型。Radiology 2023 連至 RSNA 的論文作者獲獎公告。內容更新日與醫療審閱日分開記錄。
+- 同步關於我們研究區、三語靜態內容、翻譯字典、分享摘要、結構化資料、四份 llms 摘要與網站地圖。保留其他頁面、產品適用範圍和原有發布紀錄。
+
 ## 2026-12-17 — 開放公開網站供 AI 搜尋、回答與模型訓練
 
 - 更新 robots.txt 與 HTTP Content-Signal，允許所有爬蟲讀取公開內容，包含 Google-Extended、GPTBot 與 ClaudeBot。同步更新發布前的政策檢查。
