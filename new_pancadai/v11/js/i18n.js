@@ -28,6 +28,15 @@
   /* Keep readers on the same localized story or news list when possible. */
   function langRedirect(target) {
     if (detect() === target) return null;
+    // The research pages share stable section IDs in each language.
+    var page = window.location.pathname.match(/\/(publications|about)(\.html)?$/);
+    if (page) {
+      var base = detect() === 'zh' ? '' : '../';
+      var folder = target === 'zh' ? '' : target === 'ja' ? 'jp/' : 'en/';
+      var hash = window.location.hash;
+      var section = hash && document.getElementById(hash.slice(1));
+      return base + folder + page[1] + (page[2] || '') + (section ? hash : '');
+    }
     if (/\/(news|duns-registered)(?:\.html)?$/.test(window.location.pathname)) {
       var code = target === 'zh' ? 'zh-TW' : target;
       var link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
