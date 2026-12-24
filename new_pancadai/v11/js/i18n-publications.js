@@ -1,8 +1,8 @@
-/* pancad.ai v11 — publications 字典（期刊論文館）?v=114 */
+/* pancad.ai v11 — publications 字典（期刊論文館）?v=117 */
 (function () {
   var zh = {
-    meta_title: "胰臟癌 CT AI 研究｜6 篇原始論文與摘要｜PANCREASaver®",
-    meta_desc: "查閱臺大團隊以 AI 分析胰臟癌 CT 影像的 6 篇原始研究，涵蓋無顯影劑 CT、診斷前影像、全國性驗證與影像組學。每篇附作者、摘要、DOI 和 PubMed 連結。",
+    meta_title: "胰臟癌 CT 偵測與 AI｜6 篇研究摘要｜助胰見® PANCREASaver®",
+    meta_desc: "臺大團隊如何用 AI 從 CT 影像偵測胰臟癌？查閱 6 篇研究的測試族群、敏感度與限制，了解無顯影劑 CT、診斷前影像及小於 2 公分腫瘤的研究結果。附期刊 DOI 與 PubMed 摘要連結。",
     ph_badge: "期刊論文館",
     ph_title_1: "胰臟癌的 CT 影像，<span class=\"hl\">AI 能看出什麼？</span>",
     ph_sub: "臺大團隊以未使用顯影劑的 CT、確診前拍攝的影像及全國性資料，研究 AI 辨識胰臟癌的能力。",
@@ -32,7 +32,7 @@
     p2_tag: "三維深度學習",
     p2_h1: "全國測試集 CT 檢查",
     p2_h2: "全國測試集 AUC",
-    p2_abs: "研究團隊以台灣各地醫療院所的 CT 影像驗證深度學習模型。模型在 669 例胰臟癌中辨識出 600 例（敏感度 89.7%），在 804 例對照中正確排除 746 例（特異度 92.8%）。在腫瘤小於 2 公分的 91 例中，模型辨識出 68 例（敏感度 74.7%）。",
+    p2_abs: "台灣全國性測試集共收錄 1,473 次 CT 檢查。深度學習模型的 ROC 曲線下面積（AUC）為 0.95。模型在 669 例胰臟癌中辨識出 600 例（敏感度 89.7%），在 804 例對照中正確排除 746 例（特異度 92.8%）。在腫瘤小於 2 公分的 91 例中，模型辨識出 68 例（敏感度 74.7%）。",
     p3_t: "以 CT 影像組學特徵區分胰臟癌與非癌胰臟組織",
     p3_tag: "二維影像組學",
     p3_h1: "台灣測試集 AUC",
@@ -42,15 +42,15 @@
     p1_tag: "二維深度學習",
     p1_h1: "台灣｜小於 2 公分腫瘤敏感度",
     p1_h2: "美國｜小於 2 公分腫瘤敏感度",
-    p1_abs: "研究團隊回溯分析 CT 影像，評估卷積神經網路區分胰臟癌與非癌組織的能力。在台灣兩組測試集中，放射科醫師漏判了 12 例胰臟癌，模型正確辨識其中 11 例。小於 2 公分腫瘤的偵測敏感度在台灣和美國測試集有所不同。",
+    p1_abs: "研究團隊回溯分析 CT 影像，評估卷積神經網路區分胰臟癌與非癌組織的能力。在台灣兩組測試集中，放射科醫師漏判了 12 例胰臟癌，模型正確辨識其中 11 例。小於 2 公分腫瘤的偵測敏感度在台灣測試集為 92.1%，在美國測試集為 63.1%。",
     p5_t: "人工智慧在胰臟與膽道疾病的應用",
     p5_tag: "綜述",
     p5_abs: "這篇綜述整理機器學習與深度學習在胰臟、膽道疾病的偵測、風險分層與預後評估等應用。"
   };
 
   var en = {
-    meta_title: "AI for Pancreatic Cancer Detection on CT | 6 Studies | PANCREASaver®",
-    meta_desc: "Explore 6 studies of AI for pancreatic cancer detection on CT, including unenhanced scans, prediagnostic imaging and radiomics. Find summaries, DOIs and PubMed links.",
+    meta_title: "AI for Pancreatic Cancer Detection on CT | PANCREASaver®",
+    meta_desc: "Compare six studies of AI for pancreatic cancer detection on CT, including unenhanced scans, prediagnostic imaging and small tumors. Find DOIs and PubMed links.",
     ph_badge: "Publications",
     ph_title_1: "Detecting pancreatic cancer <span class=\"hl\">with AI on CT scans</span>",
     ph_sub: "Explore how researchers at National Taiwan University evaluated AI on scans taken without contrast and on images obtained before diagnosis.",
@@ -80,7 +80,7 @@
     p2_tag: "3D deep learning",
     p2_h1: "CT scans across Taiwan",
     p2_h2: "Nationwide AUC",
-    p2_abs: "On CT scans from institutions across Taiwan, the model detected 600 of 669 cancers (89.7% sensitivity) and correctly classified 746 of 804 controls (92.8% specificity). It detected 68 of 91 tumors smaller than 2 cm (74.7% sensitivity).",
+    p2_abs: "The nationwide test set included 1,473 CT examinations from Taiwan. The area under the ROC curve (AUC) was 0.95. The model detected 600 of 669 cancers (89.7% sensitivity) and correctly classified 746 of 804 controls (92.8% specificity). It detected 68 of 91 tumors smaller than 2 cm (74.7% sensitivity).",
     p3_t: "Radiomic Features at CT Can Distinguish Pancreatic Cancer from Noncancerous Pancreas",
     p3_tag: "2D radiomics",
     p3_h1: "AUC in Taiwan",
@@ -90,15 +90,15 @@
     p1_tag: "2D deep learning",
     p1_h1: "Taiwan · sensitivity for tumors <2 cm",
     p1_h2: "U.S. · sensitivity for tumors <2 cm",
-    p1_abs: "This retrospective study tested a convolutional neural network on CT images of cancerous and noncancerous pancreatic tissue. Across two Taiwanese test sets, the model correctly classified 11 of 12 cancers missed by radiologists. Sensitivity for tumors smaller than 2 cm differed between the Taiwanese and U.S. test sets.",
+    p1_abs: "This retrospective study tested a convolutional neural network on CT images of cancerous and noncancerous pancreatic tissue. Across two Taiwanese test sets, the model correctly classified 11 of 12 cancers missed by radiologists. For tumors smaller than 2 cm, sensitivity was 92.1% in the Taiwanese test sets and 63.1% in the US test set.",
     p5_t: "Applications of artificial intelligence in pancreatic and biliary diseases",
     p5_tag: "Review",
     p5_abs: "This review covers machine learning and deep learning for detection, risk stratification and prognosis in pancreatic and biliary diseases."
   };
 
   var ja = {
-    meta_title: "膵がんの CT 画像診断と AI｜原著論文 6 編と要約｜PANCREASaver®",
-    meta_desc: "台湾大学の研究チームによる膵がんの CT 画像解析に関する原著論文 6 編を紹介します。単純 CT、診断前の画像、台湾全域での検証、ラジオミクスを取り上げ、要約と原文へのリンクを掲載しています。",
+    meta_title: "膵がんの CT 検出と AI｜原著論文 6 編の要約｜PANCREASaver®",
+    meta_desc: "台湾大学の研究チームによる膵がんの CT 画像解析に関する原著論文 6 編を紹介します。単純 CT、診断前の造影 CT、2 cm 未満の腫瘍について、検証集団や感度、研究の限界を DOI・PubMed へのリンクとともに確認できます。",
     ph_badge: "研究論文",
     ph_title_1: "膵がんの CT 画像を<span class=\"hl\">AI で読み解く</span>",
     ph_sub: "造影剤を使わない単純 CT や診断前に撮影した画像を用いて、台湾大学の研究チームが AI の検出性能を検証しました。",
@@ -128,7 +128,7 @@
     p2_tag: "3 次元深層学習",
     p2_h1: "台湾全域の CT 検査数",
     p2_h2: "台湾全域のテストでの AUC",
-    p2_abs: "台湾各地の医療機関の CT 画像で検証したところ、膵がん 669 例中 600 例を検出し（感度 89.7%）、対照 804 例中 746 例を正しく陰性と判定しました（特異度 92.8%）。2 cm 未満の腫瘍では 91 例中 68 例を検出しました（感度 74.7%）。",
+    p2_abs: "台湾の全国検証データは CT 検査 1,473 件で、ROC 曲線下面積（AUC）は 0.95 でした。台湾各地の医療機関の CT 画像で検証したところ、膵がん 669 例中 600 例を検出し（感度 89.7%）、対照 804 例中 746 例を正しく陰性と判定しました（特異度 92.8%）。2 cm 未満の腫瘍では 91 例中 68 例を検出しました（感度 74.7%）。",
     p3_t: "CT のラジオミクス特徴量を用いた膵がんと非がん膵組織の識別",
     p3_tag: "2 次元ラジオミクス",
     p3_h1: "台湾のテストでの AUC",
@@ -138,7 +138,7 @@
     p1_tag: "2 次元深層学習",
     p1_h1: "台湾・2 cm 未満の腫瘍の感度",
     p1_h2: "米国・2 cm 未満の腫瘍の感度",
-    p1_abs: "畳み込みニューラルネットワークで膵がん組織と非がん膵組織を区別できるかを後ろ向きに検討しました。台湾の 2 つのテストデータで放射線科医が見逃した膵がん 12 例のうち、モデルは 11 例を正しく分類しました。2 cm 未満の腫瘍に対する感度は台湾と米国で異なりました。",
+    p1_abs: "畳み込みニューラルネットワークで膵がん組織と非がん膵組織を区別できるかを後ろ向きに検討しました。台湾の 2 つのテストデータで放射線科医が見逃した膵がん 12 例のうち、モデルは 11 例を正しく分類しました。2 cm 未満の腫瘍に対する感度は台湾のテストデータで 92.1%、米国で 63.1% でした。",
     p5_t: "膵・胆道疾患における人工知能の応用",
     p5_tag: "総説",
     p5_abs: "膵・胆道疾患の検出、リスク層別化、予後予測における機械学習と深層学習の応用をまとめた総説です。"
