@@ -4,8 +4,8 @@
   var zh = {
     deep_float: "了解健康台灣深耕計畫",
     deep_float_t: "了解健康台灣深耕計畫",
-    meta_title: "PANCREASaver® 助胰見｜腹部 CT 醫學影像輔助判讀｜仲智數位健康",
-    meta_desc: "PANCREASaver® 助胰見分析顯影腹部 CT，將胰臟疑似所見與位置提示給醫師複核；產品適用範圍與限制以核定仿單為準。",
+    meta_title: "PANCREASaver® 助胰見®｜胰臟癌 CT 影像 AI 輔助判讀｜仲智數位健康",
+    meta_desc: "助胰見® PANCREASaver® 分析顯影腹部 CT，標示可疑的胰臟病灶供放射科醫師複核。了解輔助判讀流程、產品適用範圍與胰臟癌 CT 研究。",
 
     /* Hero */
     hero_badge: "腹部 CT AI 輔助判讀｜醫學影像 AI",
@@ -298,7 +298,7 @@
     car2_p: "Radiology 2023 reported 89.7% sensitivity, 92.8% specificity, and overall AUC 0.95 in 1,473 CTs; Lancet Digital Health 2020 reported 92.1% sensitivity under 2 cm in Taiwan local test sets (63.1% in the external U.S. set) — published in <a href='https://pubmed.ncbi.nlm.nih.gov/36098642/' target='_blank' rel='noopener'>Radiology</a> and <a href='https://pubmed.ncbi.nlm.nih.gov/33328124/' target='_blank' rel='noopener'>The Lancet Digital Health</a>.",
     car2_cta: "View clinical data",
     car3_k: "Publications",
-    car3_t: "Six international papers, <span class=\"hl\">with source links.</span>",
+    car3_t: "Five original CT studies <span class=\"hl\">and one review</span>",
     car3_p: "Summaries and PubMed links to original articles in <a href='https://pubmed.ncbi.nlm.nih.gov/33328124/' target='_blank' rel='noopener'>The Lancet Digital Health</a>, <a href='https://pubmed.ncbi.nlm.nih.gov/36098642/' target='_blank' rel='noopener'>Radiology</a>, <a href='https://pubmed.ncbi.nlm.nih.gov/36650440/' target='_blank' rel='noopener'>BMC Cancer</a>, and other journals.",
     car3_cta: "Visit the publication hall",
     car4_k: "IP Portfolio",
@@ -337,8 +337,8 @@
   };
 
   var ja = {
-    meta_title: "PANCREASaver® 助胰見® — 腹部CT AI読影支援 | 仲智デジタルヘルス",
-    meta_desc: "造影腹部CTのAI読影支援。Lancet Digital Health 2020の台湾ローカル検証で2cm未満の腫瘍に対する感度92.1%（米国外部検証63.1%）；Radiology 2023の全国1,473件で全体AUC 0.95。",
+    meta_title: "膵がんの CT 画像を AI で読影支援｜PANCREASaver®｜PanCAD.ai",
+    meta_desc: "PANCREASaver® は造影腹部 CT を解析し、膵臓の疑わしい所見を放射線科医に提示します。読影支援の仕組み、製品の適用範囲、膵がんの CT 研究をご紹介します。",
 
     hero_badge: "腹部CT AI読影支援",
     hero_title_1: "腹部CTの所見を、",

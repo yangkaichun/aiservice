@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
   /* v11.2.42：子目錄語言版（/en/ /jp/）背景圖路徑前綴 */
-  var BG = (location.pathname.indexOf('/en/') === 0 || location.pathname.indexOf('/jp/') === 0) ? '../' : '';
+  var BG = /\/(?:en|jp)\//.test(location.pathname) ? '../' : '';
 
   'use strict';
 
@@ -895,31 +895,20 @@
     });
   }
 
-  /* ---------- 14.8 輪播大圖漸進（低圖／srcset→HD→4K，依網路速度） ---------- */
+  /* Upgrade only images with an explicit, available 4K source. */
   function initCarouselHD() {
-    var tier = netTier();
-    var mobile = window.matchMedia && window.matchMedia('(max-width:768px)').matches;
-    if (tier < 1) return;
-    document.querySelectorAll('.car-media img').forEach(function (img) {
-      var src = img.getAttribute('src') || '';
-      var base = src.replace(/^(?:\.\.\/)?assets\//, '').replace(/\.(jpg|png|webp)$/, '');
-      if (!base) return;
-      var hd = BG + 'assets/' + base + '_hd.webp';
-      var fourK = (!mobile && tier >= 2) ? BG + 'assets/' + base + '_4k.webp' : null;
-      function swap(url) {
-        if (!url) return;
+    if (netTier() < 2 || window.matchMedia('(max-width:768px)').matches) return;
+    $all('.car-media img[data-4k]').forEach(function (img) {
+      function upgrade() {
+        var url = img.getAttribute('data-4k');
         preloadImage(url, function () {
           img.src = url;
           img.removeAttribute('srcset');
-          if (fourK && url === hd) scheduleIdle(function () { swap(fourK); }, 900);
         });
       }
-      /* Legacy HD files remain optional; a missing HD falls through to 4K. */
-      preloadImage(hd, function () {
-        img.src = hd;
-        img.removeAttribute('srcset');
-        if (fourK) scheduleIdle(function () { swap(fourK); }, 900);
-      }, function () { if (fourK) scheduleIdle(function () { swap(fourK); }, 700); });
+      // Keep native lazy loading for off-screen slides and skip SVGs.
+      if (img.complete && img.naturalWidth) scheduleIdle(upgrade, 900);
+      else img.addEventListener('load', upgrade, { once: true });
     });
   }
 

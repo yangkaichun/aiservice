@@ -2,8 +2,8 @@
 (function () {
   window.PANCAD_I18N = window.PANCAD_I18N || {};
   var zh = {
-    meta_title: "PANCREASaver® 助胰見｜胰臟癌 CT AI・醫學影像 AI 輔助偵測",
-    meta_desc: "PANCREASaver® 助胰見®：胰臟癌 AI 與醫學影像 AI 輔助偵測系統，分析顯影腹部 CT、標記可疑病灶並整合 PACS；AI 不取代醫師診斷。",
+    meta_title: "PANCREASaver® 助胰見® 產品功能｜胰臟 CT 影像分析與 PACS 整合",
+    meta_desc: "了解 PANCREASaver® 助胰見® 如何分析顯影腹部 CT、標示疑似胰臟病灶，並透過醫療影像儲傳系統（PACS）供放射科醫師複核。查閱產品適用範圍與相關研究。",
     ph_kicker: "造影腹部 CT 的 AI 輔助判讀｜醫學影像 AI",
     ov_kick: "產品總覽",
     ov_t: "胰臟疑似病灶的 <span class=\"hl\">CT AI 輔助判讀系統</span>",
@@ -15,7 +15,7 @@
     rel_kick: "了解更多",
     rel_t: "繼續探索 <span class=\"hl\">PANCREASaver®</span>",
     rel1_t: "研究證據與法規狀態", rel1_p: "查閱原始研究、產品適用範圍及各地法規資訊。", rel1_go: "前往醫療機構頁 →",
-    rel2_t: "5 篇胰臟癌 CT 原始研究", rel2_p: "主題、摘要與 PubMed 原文連結。", rel2_go: "前往期刊論文頁 →",
+    rel2_t: "5 篇胰臟癌 CT 原始研究", rel2_p: "附 5 篇原始研究的摘要、DOI 與 PubMed 連結，另列 1 篇綜述。", rel2_go: "前往期刊論文頁 →",
     rel3_t: "台美 10 件專利", rel3_p: "專利號碼與 Google Patents 查詢。", rel3_go: "前往專利佈局頁 →",
     hero_m1: "台灣本地測試集 <2cm 敏感度（美國外部 63.1%）", hero_m2: "全國多中心 AUC", hero_m3: "研究與商業應用累計人次", hero_m4: "突破性醫材認定",
     ph_h1: "掃描剛結束，<span class=\"hl\">AI 已完成分析</span>",
@@ -47,7 +47,7 @@
   };
   var en = {
     meta_title: "AI-Powered Pancreatic Cancer Detection for Contrast-Enhanced CT | PANCREASaver®",
-    meta_desc: "PANCREASaver® is AI-powered, radiologist-reviewed medical device software that analyzes contrast-enhanced abdominal CT and flags suspicious pancreatic findings for clinical review.",
+    meta_desc: "PANCREASaver® flags suspicious pancreatic findings on contrast-enhanced abdominal CT for radiologist review. Explore PACS integration and published CT studies.",
     ph_kicker: "AI-powered, radiologist-reviewed analysis for contrast-enhanced abdominal CT",
     ov_kick: "Product Overview",
     ov_t: "An <span class=\"hl\">AI-assisted CT review system</span> for pancreatic findings",
@@ -59,7 +59,7 @@
     rel_kick: "Learn more",
     rel_t: "Explore <span class=\"hl\">PANCREASaver®</span> further",
     rel1_t: "Research Evidence and Regulatory Status", rel1_p: "Review original studies, authorized use, and local regulatory status.", rel1_go: "Go to Clinicians →",
-    rel2_t: "6 International Journal Papers", rel2_p: "Topics, abstracts and PubMed links.", rel2_go: "Go to Publications →",
+    rel2_t: "Five original CT studies", rel2_p: "Explore study summaries, DOIs and PubMed links, with one review listed separately.", rel2_go: "Go to Publications →",
     rel3_t: "10 U.S. and Taiwan patents", rel3_p: "Patent numbers with Google Patents lookup.", rel3_go: "Go to Patents →",
     hero_m1: "Taiwan local test sets: <2 cm sensitivity (U.S. external: 63.1%)", hero_m2: "AUC across 1,473 CT studies", hero_m3: "Cumulative patient cases (research & commercial use)", hero_m4: "FDA Breakthrough Device Designation",
     ph_h1: "Support earlier review.<br><span class=\"hl\">Fit the workflow you already use.</span>",
@@ -90,8 +90,8 @@
     video_product_iframe_title: "PANCREASaver® product overview (2 min 1 sec)"
   };
   var ja = {
-    meta_title: "製品紹介 — PANCREASaver® 助胰見® ｜ 仲智数位健康",
-    meta_desc: "PANCREASaver® 助胰見®：造影腹部CT上の疑わしい膵所見を放射線科医の確認に提示するAI支援医療機器ソフトウェア。台湾TFDA許可、FDA は審査中で、米国での販売承認はまだ得ていません。",
+    meta_title: "PANCREASaver® の機能と PACS 連携｜膵臓の造影 CT 読影支援",
+    meta_desc: "造影腹部 CT の解析から放射線科医による確認まで、PANCREASaver® の機能と PACS 連携の流れを解説します。製品の適用範囲と関連研究をご覧いただけます。",
     ph_kicker: "造影腹部CTのAI支援レビュー",
     ov_kick: "製品概要",
     ov_t: "膵臓の疑わしい所見を支援する <span class=\"hl\">AI支援CTレビューシステム</span>",
@@ -103,7 +103,7 @@
     rel_kick: "詳しく見る",
     rel_t: "<span class=\"hl\">PANCREASaver®</span> をさらに探索",
     rel1_t: "研究エビデンスと規制上の状況", rel1_p: "原著論文、製品の承認範囲、各地域の規制上の情報を確認できます。", rel1_go: "医療機関ページへ →",
-    rel2_t: "膵がんの CT に関する原著論文 5 編", rel2_p: "テーマ・要約・PubMedリンク。", rel2_go: "論文ページへ →",
+    rel2_t: "膵がんの CT に関する原著論文 5 編", rel2_p: "原著論文 5 編の要約、DOI、PubMed へのリンクと、関連する総説 1 編を掲載しています。", rel2_go: "論文ページへ →",
     rel3_t: "米台特許10件", rel3_p: "特許番号とGoogle Patents検索。", rel3_go: "特許ページへ →",
     hero_m1: "台湾国内テスト群・2cm未満の感度（米国外部63.1%）", hero_m2: "全国AUC", hero_m3: "研究・商用利用の累計（延べ人数）", hero_m4: "ブレークスルー指定",
     ph_h1: "スキャンが終わる前に、<span class=\"hl\">AIは答えを出している</span>",
